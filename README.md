@@ -17,6 +17,17 @@ I compared each model's stated answer with the result of running the calculation
 
 **Why the scoring rule matters.** When I relaxed the tolerance to 0.0005, GLM picked up 83 more matches on its stated answers and just two on its executed results. The gain fell to **1.83 points**, with a 95% interval from −0.73 to +3.77. For an investment analyst, the next question is how often the discrepancy would change a decision.
 
+## Does the pattern transfer?
+
+I re-scored two archived samples separately from the main test set. Each model contributed one pair per question. The answer and calculation share a response hash. [Download the 60 pairs](additional.csv) or run `python3 compare_samples.py` to see both thresholds.
+
+| Sample | Questions per model | GLM stated → executed | Other three models, each |
+| --- | ---: | ---: | ---: |
+| FinQA development subset | 12 | 8 → 12 | 10 → 10 |
+| Constructed arithmetic checks | 3 | 3 → 3 | 3 → 3 |
+
+At the looser threshold, GLM’s development result changes to 10 → 12. Qwen’s test-set decline did not recur in this subset. The constructed cases cover revenue growth (40 to 46), total debt (125 plus 750) and a cash ratio (63 over 84). Every model already answered all three correctly, leaving no room to improve. These small exploratory samples cannot establish transfer to a different real-world benchmark.
+
 ## Reproduce the results
 
 Use Python 3.9 or newer. The analysis runs offline with the standard library.
