@@ -1,10 +1,12 @@
-# Should an analyst run the calculation?
+# FinQA Reliability Lab
 
-A language model can give a formula and a number that disagree. On one question about a company's equity obligations, the model wrote `3329 / 1246` and reported **2.67031**. The formula gives **2.67175**. In this case, executing it fixes the answer. How often does that work?
+On a question about equity obligations, a model wrote `3329 / 1246` and answered **2.67031**. The division gives **2.67175**. Running the calculation fixed that answer.
+
+I tried the same check on 1,147 financial questions per model. GLM got 102 more answers right. Qwen got 58 fewer. The difference depended on how much rounding the scoring rule allowed.
 
 [Explore the results](https://james8464.github.io/finqa-reliability/) · [One-page research note](FinQA-Research-Note.pdf) · [Python analysis](analyse.py) · [Paired outcomes](outcomes.csv)
 
-## One strategy, four different outcomes
+## Stated answers and calculated answers
 
 I compared each model's stated answer with the result of running the calculation in the **same response**. Each model saw the same 1,147 FinQA questions. The counts below show how often each output matched the reference within an absolute tolerance of 0.00005.
 
@@ -15,9 +17,9 @@ I compared each model's stated answer with the result of running the calculation
 | DeepSeek V4.1 Flash | 858 | 847 | 0 | 11 | −0.96 |
 | Qwen3.8 Flash | 869 | 811 | 5 | 63 | **−5.06** |
 
-**Why the scoring rule matters.** When I relaxed the tolerance to 0.0005, GLM picked up 83 more matches on its stated answers and just two on its executed results. The gain fell to **1.83 points**, with a 95% interval from −0.73 to +3.77. For an investment analyst, the next question is how often the discrepancy would change a decision.
+**Why the scoring rule matters.** When I relaxed the tolerance to 0.0005, GLM picked up 83 more matches on its stated answers and just two on its executed results. The gain fell to **1.83 points**, with a 95% interval from −0.73 to +3.77.
 
-## Does the pattern transfer?
+## Checks on two smaller samples
 
 I re-scored two archived samples separately from the main test set. Each model contributed one pair per question. The answer and calculation share a response hash. [Download the 60 pairs](additional.csv) or run `python3 compare_samples.py` to see both thresholds.
 
