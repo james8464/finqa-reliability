@@ -4,7 +4,7 @@ On a question about equity obligations, a model wrote `3329 / 1246` and answered
 
 I tried the same check on 1,147 financial questions per model. GLM got 102 more answers right. Qwen got 58 fewer. The difference depended on how much rounding the scoring rule allowed.
 
-[Explore the results](https://james8464.github.io/finqa-reliability/) · [One-page research note](FinQA-Research-Note.pdf) · [Python analysis](analyse.py) · [Paired outcomes](outcomes.csv)
+[Explore the results](https://james8464.github.io/finqa-reliability/) · [Filter the questions](https://james8464.github.io/finqa-reliability/explore.html) · [One-page research note](FinQA-Research-Note.pdf) · [Python analysis](analyse.py) · [Paired outcomes](outcomes.csv)
 
 ## Stated answers and calculated answers
 
@@ -18,6 +18,23 @@ I compared each model's stated answer with the result of running the calculation
 | Qwen3.8 Flash | 869 | 811 | 5 | 63 | **−5.06** |
 
 **Why the scoring rule matters.** When I relaxed the tolerance to 0.0005, GLM picked up 83 more matches on its stated answers and just two on its executed results. The gain fell to **1.83 points**, with a 95% interval from −0.73 to +3.77.
+
+## Which answers changed?
+
+I wanted to know where the 120 GLM fixes went. When I allowed a bit more rounding, [82 of them](https://james8464.github.io/finqa-reliability/explore.html) passed either way. The other 38 still needed the calculation. [Question 514](https://james8464.github.io/finqa-reliability/explore.html?model=glm-5.3-flash&from=neither&to=fixed#records) was the only new fix. That gives 39 in total under the looser rule.
+
+The companies in the sample contributed between 1 and 65 questions each. I tried giving them equal weight, then left each company out in turn and reran the original comparison.
+
+| Model | Per question | Equal weight per company | Range after leaving one company out |
+| --- | ---: | ---: | ---: |
+| GLM | +8.89 | +8.59 | +8.57 to +9.89 |
+| Hy4 | −0.87 | −0.31 | −0.98 to 0.00 |
+| DeepSeek | −0.96 | −0.68 | −1.01 to −0.74 |
+| Qwen | −5.06 | −6.28 | −5.24 to −4.16 |
+
+All figures are changes in percentage points at the primary tolerance. The range shows how much the sample matters. The [original intervals](summary.csv) address uncertainty separately.
+
+Hy4 stood out. [Ten of its twelve new errors](https://james8464.github.io/finqa-reliability/explore.html?model=hy4-flash-free&company=48&from=lost#records) came from company 48. Leave out those 65 questions and the stated and calculated scores tie. The extract doesn't include the underlying responses, so I can't say why those errors clustered there.
 
 ## Checks on two smaller samples
 
@@ -40,6 +57,17 @@ python3 -m unittest -v
 ```
 
 The first command prints all eight rows in [summary.csv](summary.csv). The second checks the paired inputs and reproduces the counts and company-level bootstrap intervals. Open [index.html](index.html) locally to compare both tolerances.
+
+For the follow-up, open [explore.html](explore.html) locally. Select a count to inspect the paired scores. The CSV download includes every matching question. You can share the link to the same selection on the hosted page.
+
+```sh
+python3 sensitivity.py
+python3 sensitivity.py --companies > companies.csv
+python3 sensitivity.py --transitions > transitions.csv
+python3 sensitivity.py --web > panel-data.js
+```
+
+The first command reproduces [the company comparison at both tolerances](sensitivity.csv). The next two give the 100 individual company results per model and rule, then all 16 possible transitions per model. The last command rebuilds the explorer from [outcomes.csv](outcomes.csv). The tests check both published files against that input.
 
 ## What the data supports
 

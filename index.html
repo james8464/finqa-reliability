@@ -160,6 +160,10 @@
     gave. Each model answered the same 1,147 financial questions. Switch the tolerance below to
     see how rounding changes the result.
   </p>
+  <p>
+    <a href="explore.html"><b>Explore the individual scores →</b></a>
+    &nbsp; <a href="FinQA-Research-Note.pdf">Research note</a>
+  </p>
   <h2>Choose an absolute error tolerance</h2>
   <input type="radio" name="score" id="p" checked /><label for="p">Primary · 0.00005</label>
   <input type="radio" name="score" id="r" /><label for="r">Relaxed · 0.0005</label>
@@ -191,7 +195,7 @@
       <div><b>Qwen3.8 Flash</b><small>869 stated → 811 executed</small></div>
       <i aria-hidden="true"
         ><span
-          style="left: 24.700000000000003%; width: 25.299999999999997%; background: #ae4a2d"
+          style="left: 24.7%; width: 25.3%; background: #ae4a2d"
         ></span></i
       ><strong style="color: #ae4a2d">-5.06</strong>
     </article>
@@ -221,7 +225,7 @@
   </section>
   <section class="relaxed">
     <p>
-      <b>GLM’s lead shrinks to 21 answers.</b> The relaxed rule accepts 83 additional stated
+      <b>GLM’s gain shrinks to 21 answers.</b> The relaxed rule accepts 83 additional stated
       answers but only two additional executed results. The interval now includes zero.
     </p>
     <small>Change in accuracy, percentage points · left of centre means lower accuracy</small>
@@ -273,6 +277,18 @@
       </p>
     </details>
   </section>
+  <h2>Where did the fixes go?</h2>
+  <p>
+    I went back to the 120 questions where running GLM’s calculation fixed the answer. With
+    the looser tolerance, <a href="explore.html">both outputs passed on 82 of them</a>.
+    The other 38 stayed fixed. One more question went from both failing to a fix, giving 39.
+  </p>
+  <p>
+    The results also depend on which companies are in the sample. For Hy4,
+    <a href="explore.html?model=hy4-flash-free&amp;company=48&amp;from=lost">one company accounts
+    for ten of the twelve new errors</a>. Leave it out and Hy4’s primary scores tie. GLM still
+    gains roughly 8.6 points or more whichever single company I leave out.
+  </p>
   <h2>One example from a filing</h2>
   <p>
     For a ratio of preferred stock to equity obligations, GLM supplied 3329 ÷ 1246 and reported
