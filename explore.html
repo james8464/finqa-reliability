@@ -14,15 +14,19 @@
   </head>
   <body>
     <header>
-      <a href="index.html">← FinQA results</a>
-      <span>James Alexander Durup</span>
+      <nav aria-label="FinQA">
+        <strong>FinQA</strong>
+        <a href="index.html">Notes</a
+        ><a href="explore.html" aria-current="page">Question scores</a>
+        <a href="https://github.com/james8464/finqa-reliability">GitHub</a>
+      </nav>
     </header>
     <main>
-      <h1>Which fixes survived a change in tolerance?</h1>
+      <h1>Question scores</h1>
+      <p class="byline">James Alexander Durup · November 2026</p>
       <p>
-        I kept each model’s response the same and changed how close the result
-        had to be to the reference answer. You can follow any of the 1,147
-        questions through both checks.
+        I kept each response the same and scored it twice. The first check allows an absolute
+        error of 0.00005. The second allows 0.0005.
       </p>
       <noscript>
         <p>
@@ -41,120 +45,118 @@
             >Company
             <select id="company"></select
           ></label>
-          <button type="button" id="reset">Reset</button>
+          <button type="button" id="reset">Clear selection</button>
         </div>
         <p id="observation" aria-live="polite"></p>
 
-        <section aria-labelledby="matrix-title">
-          <h2 id="matrix-title">What changed?</h2>
-          <p>
-            A <b>fix</b> means only the model’s calculation passed. A
-            <b>new error</b> means only its stated answer passed. Pick a count
-            to see those questions.
-          </p>
-          <table id="matrix">
-            <caption>
-              Rows use 0.00005, columns use 0.0005. Both are absolute error
-              limits.
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Primary ↓<br />Relaxed →</th>
-                <th scope="col">Fix</th>
-                <th scope="col">New error</th>
-                <th scope="col">Both pass</th>
-                <th scope="col">Both fail</th>
-                <th scope="col">All</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-          <div class="key">
-            <span>Same outcome</span><span>Changed outcome</span
-            ><span>Selected</span>
-          </div>
-        </section>
-
-        <section id="records" aria-labelledby="results-title">
-          <div class="line">
-            <h2 id="results-title">Selected questions</h2>
-            <div class="links">
-              <a id="link">Link to this view</a>
-              <a id="csv">Download CSV</a>
+        <div class="workspace">
+          <section aria-labelledby="matrix-title">
+            <h2 id="matrix-title">Outcomes at each tolerance</h2>
+            <p>
+              A <b>fix</b> means only the calculation passed. A <b>new error</b> means only the
+              stated answer passed. Select a count to see the question IDs.
+            </p>
+            <table id="matrix">
+              <caption>
+                Rows use the primary rule (0.00005). Columns use the relaxed rule (0.0005).
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Primary ↓<br />Relaxed →</th>
+                  <th scope="col">Fix</th>
+                  <th scope="col">New error</th>
+                  <th scope="col">Both pass</th>
+                  <th scope="col">Both fail</th>
+                  <th scope="col">All</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="key">
+              <span>Same outcome</span><span>Changed outcome</span><span>Selected</span>
             </div>
-          </div>
-          <p id="selection" role="status"></p>
-          <p class="note">
-            IDs are anonymous. Each pair shows the
-            <b>stated answer / calculated answer</b> against the reference. The
-            download includes all matching rows, including later pages.
-          </p>
-          <table id="questions" aria-labelledby="results-title">
-            <thead>
-              <tr>
-                <th scope="col">Question</th>
-                <th scope="col">Company</th>
-                <th scope="col">Primary</th>
-                <th scope="col">Relaxed</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-          <div class="line pager">
-            <button id="prev" type="button">Previous</button>
-            <span id="page"></span>
-            <button id="next" type="button">Next</button>
-          </div>
-        </section>
+          </section>
 
-        <section aria-labelledby="influence-title">
-          <h2 id="influence-title">Does one company drive the result?</h2>
-          <p id="context"></p>
-          <table id="influence" aria-labelledby="influence-title">
-            <thead>
-              <tr>
-                <th scope="col">Change in percentage points</th>
-                <th scope="col">Primary</th>
-                <th scope="col">Relaxed</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-          <p class="note">
-            I removed one company at a time and kept the smallest and largest
-            changes across the 100 runs. That range describes sensitivity to the
-            sample. For confidence intervals, see the
-            <a href="index.html">original analysis</a>.
-          </p>
-        </section>
+          <section id="records" aria-labelledby="results-title">
+            <div class="line">
+              <h2 id="results-title">Selected questions</h2>
+              <div class="links">
+                <a id="link">Link to this view</a>
+                <a id="csv">Download CSV</a>
+              </div>
+            </div>
+            <p id="selection" role="status"></p>
+            <p class="note">
+              Each pair reads <b>stated / calculated</b>. The IDs are anonymous. The CSV includes
+              every page in this selection.
+            </p>
+            <table id="questions" aria-labelledby="results-title">
+              <thead>
+                <tr>
+                  <th scope="col">Question</th>
+                  <th scope="col">Company</th>
+                  <th scope="col">Primary</th>
+                  <th scope="col">Relaxed</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="line pager">
+              <button id="prev" type="button">Previous</button>
+              <span id="page"></span>
+              <button id="next" type="button">Next</button>
+            </div>
+          </section>
+
+          <section class="influence" aria-labelledby="influence-title">
+            <h2 id="influence-title">Company weights</h2>
+            <p id="context"></p>
+            <table id="influence" aria-labelledby="influence-title">
+              <thead>
+                <tr>
+                  <th scope="col">Change in percentage points</th>
+                  <th scope="col">Primary</th>
+                  <th scope="col">Relaxed</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p class="note">
+              I removed one company at a time and kept the smallest and largest changes across the
+              100 runs. That range describes sensitivity to the sample. For confidence intervals,
+              see the
+              <a href="index.html">original analysis</a>.
+            </p>
+          </section>
+        </div>
       </div>
-      <h2>Two questions I followed up</h2>
+      <h2>Two cases I checked</h2>
       <p>
         How did GLM go from 120 fixes to 39?
-        <a href="?model=glm-5.3-flash&amp;from=fixed&amp;to=both"
-          >82 of the 120</a
-        >
+        <a href="?model=glm-5.3-flash&amp;from=fixed&amp;to=both">82 of the 120</a>
         became cases where both outputs passed. Another 38 stayed fixed.
-        <a href="?model=glm-5.3-flash&amp;from=neither&amp;to=fixed#records"
-          >Question 514</a
-        >
+        <a href="?model=glm-5.3-flash&amp;from=neither&amp;to=fixed#records">Question 514</a>
         was the only new fix.
       </p>
       <p>
-        Why did Hy4 fall by ten answers? It recorded two fixes and twelve new
-        errors.
+        Why did Hy4 fall by ten answers? It recorded two fixes and twelve new errors.
         <a href="?model=hy4-flash-free&amp;company=48&amp;from=lost"
           >Ten of those errors came from the same company</a
         >. Without its 65 questions, the two scores tie.
       </p>
     </main>
     <footer>
-      <a href="outcomes.csv">All 4,588 pairs</a>
-      <a href="sensitivity.csv">Company results</a>
-      <a href="https://github.com/james8464/finqa-reliability"
-        >Code and methods</a
-      >
-      <a href="FinQA-Research-Note.pdf">Original note</a>
+      <div class="links">
+        <a href="outcomes.csv">All 4,588 pairs</a>
+        <a href="sensitivity.csv">Company results</a>
+        <a href="https://github.com/james8464/finqa-reliability">Code and methods</a>
+        <a href="FinQA-Research-Note.pdf">Original note</a>
+      </div>
+      <p>
+        Source data from
+        <a href="https://aclanthology.org/2021.emnlp-main.300/">Chen et al., FinQA (2021)</a>.
+        Codex assisted with design, implementation, analysis and writing.
+      </p>
     </footer>
   </body>
 </html>

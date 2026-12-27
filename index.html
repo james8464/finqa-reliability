@@ -1,325 +1,320 @@
 <!doctype html>
-<html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>FinQA | James Alexander Durup</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0 auto;
-      padding: 4vw 5vw 6vw;
-      max-width: 970px;
-      background: #faf9f5;
-      color: #142336;
-      font:
-        17px/1.5 Georgia,
-        serif;
-    }
-    header,
-    footer {
-      border-block: 1px solid #aeb8bb;
-      padding: 15px 0;
-      font:
-        14px/1.6 Arial,
-        sans-serif;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-    a,
-    h2,
-    header b {
-      color: #006862;
-    }
-    h1 {
-      font-size: clamp(35px, 5.3vw, 60px);
-      letter-spacing: -0.04em;
-      line-height: 1.04;
-      margin: 36px 0 15px;
-    }
-    p {
-      max-width: 74ch;
-    }
-    h2 {
-      font:
-        700 13px Arial,
-        sans-serif;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      margin-top: 30px;
-    }
-    label {
-      cursor: pointer;
-      display: inline-block;
-      font: 600 15px Arial;
-      padding: 12px 17px;
-      border: 1px solid #006862;
-      color: #006862;
-      border-radius: 4px;
-    }
-    input {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-    }
-    input:checked + label {
-      color: white;
-      background: #006862;
-    }
-    input:focus-visible + label {
-      outline: 3px solid #ce8b3c;
-    }
-    #p:checked ~ .relaxed,
-    #r:checked ~ .primary {
-      display: none;
-    }
-    section {
-      margin: 20px 0;
-      padding: 20px;
-      background: white;
-      border: 1px solid #ddd;
-    }
-    section p {
-      margin: 0 0 15px;
-    }
-    article {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr 78px;
-      align-items: center;
-      font: 14px/1.65 Arial;
-      font-variant-numeric: tabular-nums;
-      border-top: 1px solid #dedede;
-      padding: 12px 0;
-      gap: 12px;
-    }
-    article strong {
-      text-align: right;
-      font-size: 18px;
-    }
-    i {
-      height: 20px;
-      position: relative;
-      background: linear-gradient(
-        to right,
-        transparent 49.8%,
-        #84979b 49.8% 50.2%,
-        transparent 50.2%
-      );
-    }
-    i span {
-      position: absolute;
-      top: 3px;
-      height: 14px;
-    }
-    small,
-    footer {
-      color: #495961;
-    }
-    small {
-      display: block;
-      font: 13px/1.55 Arial;
-    }
-    details {
-      margin: 22px 0;
-    }
-    summary {
-      cursor: pointer;
-      font: bold 16px Arial;
-      color: #006862;
-    }
-    @media (max-width: 600px) {
-      article {
-        grid-template-columns: 1fr 72px;
-      }
-      i {
-        grid-column: 1/3;
-        grid-row: 2;
-      }
-      label {
-        padding: 10px;
-        font-size: 13px;
-      }
-      section {
-        padding: 12px;
-      }
-    }
-  </style>
-  <header>
-    <b>JAMES ALEXANDER DURUP</b
-    ><span>Financial AI research &nbsp; / &nbsp; November 2026</span>
-  </header>
-  <h1>When the formula and the answer disagree</h1>
-  <p>
-    I ran the calculation in each model’s response and compared it with the number the model
-    gave. Each model answered the same 1,147 financial questions. Switch the tolerance below to
-    see how rounding changes the result.
-  </p>
-  <p>
-    <a href="explore.html"><b>Explore the individual scores →</b></a>
-    &nbsp; <a href="FinQA-Research-Note.pdf">Research note</a>
-  </p>
-  <h2>Choose an absolute error tolerance</h2>
-  <input type="radio" name="score" id="p" checked /><label for="p">Primary · 0.00005</label>
-  <input type="radio" name="score" id="r" /><label for="r">Relaxed · 0.0005</label>
-  <section class="primary">
-    <p>
-      <b>102 more correct answers for GLM, 58 fewer for Qwen.</b> Only GLM gained accuracy
-      under this rule.
-    </p>
-    <small>Change in accuracy, percentage points · left of centre means lower accuracy</small>
-    <article>
-      <div><b>GLM-5.3 Flash</b><small>755 stated → 857 executed</small></div>
-      <i aria-hidden="true"
-        ><span style="left: 50%; width: 44.45%; background: #006862"></span></i
-      ><strong style="color: #006862">+8.89</strong>
-    </article>
-    <article>
-      <div><b>Hy4 Flash Free</b><small>867 stated → 857 executed</small></div>
-      <i aria-hidden="true"
-        ><span style="left: 45.65%; width: 4.35%; background: #ae4a2d"></span></i
-      ><strong style="color: #ae4a2d">-0.87</strong>
-    </article>
-    <article>
-      <div><b>DeepSeek V4.1 Flash</b><small>858 stated → 847 executed</small></div>
-      <i aria-hidden="true"
-        ><span style="left: 45.2%; width: 4.8%; background: #ae4a2d"></span></i
-      ><strong style="color: #ae4a2d">-0.96</strong>
-    </article>
-    <article>
-      <div><b>Qwen3.8 Flash</b><small>869 stated → 811 executed</small></div>
-      <i aria-hidden="true"
-        ><span
-          style="left: 24.7%; width: 25.3%; background: #ae4a2d"
-        ></span></i
-      ><strong style="color: #ae4a2d">-5.06</strong>
-    </article>
-    <small
-      >Counts show correct answers out of 1,147. Bars share a scale from −10 to +10 points. The
-      analysis uses 99.375% intervals adjusted for eight planned comparisons.</small
-    >
-    <details>
-      <summary>Inspect paired outcomes and intervals</summary>
-      <p>
-        <b>deepseek-v4.1-flash</b> · 0 corrected, 11 newly wrong. Interval from -1.95 to -0.18
-        points.
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checking model calculations on FinQA | James Alexander Durup</title>
+    <meta
+      name="description"
+      content="My notes on running the calculations in four models’ answers to 1,147 financial questions and checking how much rounding changes the scores."
+    />
+    <link rel="stylesheet" href="explore.css" />
+  </head>
+  <body class="notebook">
+    <header>
+      <nav aria-label="FinQA">
+        <strong>FinQA</strong>
+        <a href="index.html" aria-current="page">Notes</a
+        ><a href="explore.html">Question scores</a>
+        <a href="https://github.com/james8464/finqa-reliability">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Checking the maths in FinQA answers</h1>
+      <p class="byline">
+        <a href="https://github.com/james8464">James Alexander Durup</a> · November 2026 ·
+        <a href="FinQA-Research-Note.pdf">Research note (PDF)</a>
       </p>
       <p>
-        <b>glm-5.3-flash</b> · 120 corrected, 18 newly wrong. Interval from +4.88 to +12.56
-        points.
+        On a question about the ratio of preferred stock to equity obligations, GLM wrote
+        <code>3329 ÷ 1246</code> and gave <code>2.67031</code>. I got <code>2.67175</code> to five
+        decimal places, which matched the reference answer.
       </p>
       <p>
-        <b>hy4-flash-free</b> · 2 corrected, 12 newly wrong. Interval from -3.62 to +0.44
-        points.
+        I tried the same check on all 1,147 questions in the FinQA test set. For each model, I
+        scored the number it gave and the result of running the calculation from that same
+        response. I used the first attempt and counted invalid calculations as wrong.
+      </p>
+      <h2>Scores by model</h2>
+      <div class="rules" role="radiogroup" aria-labelledby="tolerance">
+        <span id="tolerance">Absolute tolerance</span>
+        <input type="radio" name="score" id="p" checked /><label for="p">Primary (0.00005)</label>
+        <input type="radio" name="score" id="r" /><label for="r">Relaxed (0.0005)</label>
+      </div>
+      <section class="primary" aria-label="Primary tolerance">
+        <table class="scores" aria-label="Correct answers out of 1,147 at the primary tolerance">
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Stated</th>
+              <th scope="col">Calculated</th>
+              <th scope="col" class="scale"><span>−10</span><span>0</span><span>+10</span></th>
+              <th scope="col">Change (pp)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="explore.html?model=glm-5.3-flash">GLM-5.3 Flash</a></th>
+              <td>755</td>
+              <td>857</td>
+              <td class="bar-cell">
+                <div class="axis" aria-hidden="true">
+                  <span class="up" style="width: 44.45%"></span>
+                </div>
+              </td>
+              <td>+8.89</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="explore.html?model=hy4-flash-free">Hy4 Flash Free</a></th>
+              <td>867</td>
+              <td>857</td>
+              <td class="bar-cell">
+                <div class="axis" aria-hidden="true">
+                  <span class="down" style="width: 4.35%"></span>
+                </div>
+              </td>
+              <td>-0.87</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a href="explore.html?model=deepseek-v4.1-flash">DeepSeek V4.1 Flash</a>
+              </th>
+              <td>858</td>
+              <td>847</td>
+              <td class="bar-cell">
+                <div class="axis" aria-hidden="true">
+                  <span class="down" style="width: 4.8%"></span>
+                </div>
+              </td>
+              <td>-0.96</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="explore.html?model=qwen3.8-flash">Qwen3.8 Flash</a></th>
+              <td>869</td>
+              <td>811</td>
+              <td class="bar-cell">
+                <div class="axis" aria-hidden="true">
+                  <span class="down" style="width: 25.3%"></span>
+                </div>
+              </td>
+              <td>-5.06</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          Correct answers out of 1,147. The bars show the change in accuracy from running the
+          calculation, in percentage points.
+        </p>
+        <p>
+          GLM got 102 more answers right when I ran the calculation. Qwen got 58 fewer. GLM was
+          the only model to gain.
+        </p>
+        <details>
+          <summary>Corrections, new errors and 99.375% intervals</summary>
+          <table class="intervals">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Fixed</th>
+                <th scope="col">New errors</th>
+                <th scope="col">Interval (pp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">GLM-5.3 Flash</th>
+                <td>120</td>
+                <td>18</td>
+                <td>+4.88 to +12.56</td>
+              </tr>
+              <tr>
+                <th scope="row">Hy4 Flash Free</th>
+                <td>2</td>
+                <td>12</td>
+                <td>-3.62 to +0.44</td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek V4.1 Flash</th>
+                <td>0</td>
+                <td>11</td>
+                <td>-1.95 to -0.18</td>
+              </tr>
+              <tr>
+                <th scope="row">Qwen3.8 Flash</th>
+                <td>5</td>
+                <td>63</td>
+                <td>-8.28 to -2.63</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">
+            I adjusted the intervals for the eight comparisons in the original study plan. This
+            page covers four of them. I drew 10,000 bootstrap samples, keeping questions from the
+            same company together.
+          </p>
+        </details>
+      </section>
+      <section class="relaxed" aria-label="Relaxed tolerance">
+        <table class="scores" aria-label="Correct answers out of 1,147 at the relaxed tolerance">
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Stated</th>
+              <th scope="col">Calculated</th>
+              <th scope="col" class="scale"><span>−10</span><span>0</span><span>+10</span></th>
+              <th scope="col">Change (pp)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="explore.html?model=glm-5.3-flash">GLM-5.3 Flash</a></th>
+              <td>838</td>
+              <td>859</td>
+              <td class="bar-cell">
+                <div class="axis" aria-hidden="true">
+                  <span class="up" style="width: 9.15%"></span>
+                </div>
+              </td>
+              <td>+1.83</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="explore.html?model=hy4-flash-free">Hy4 Flash Free</a></th>
+              <td>869</td>
+              <td>858</td>
+              <td class="bar-cell">
+                <div class="axis" aria-hidden="true">
+                  <span class="down" style="width: 4.8%"></span>
+                </div>
+              </td>
+              <td>-0.96</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a href="explore.html?model=deepseek-v4.1-flash">DeepSeek V4.1 Flash</a>
+              </th>
+              <td>859</td>
+              <td>848</td>
+              <td class="bar-cell">
+                <div class="axis" aria-hidden="true">
+                  <span class="down" style="width: 4.8%"></span>
+                </div>
+              </td>
+              <td>-0.96</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="explore.html?model=qwen3.8-flash">Qwen3.8 Flash</a></th>
+              <td>874</td>
+              <td>812</td>
+              <td class="bar-cell">
+                <div class="axis" aria-hidden="true">
+                  <span class="down" style="width: 27.05%"></span>
+                </div>
+              </td>
+              <td>-5.41</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          Correct answers out of 1,147. The bars show the change in accuracy from running the
+          calculation, in percentage points.
+        </p>
+        <p>
+          GLM gained 21 answers here. The looser rule accepted 83 more of its stated answers but
+          only two more calculated answers. The interval now includes zero.
+        </p>
+        <details>
+          <summary>Corrections, new errors and 95% intervals</summary>
+          <table class="intervals">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Fixed</th>
+                <th scope="col">New errors</th>
+                <th scope="col">Interval (pp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">GLM-5.3 Flash</th>
+                <td>39</td>
+                <td>18</td>
+                <td>-0.73 to +3.77</td>
+              </tr>
+              <tr>
+                <th scope="row">Hy4 Flash Free</th>
+                <td>1</td>
+                <td>12</td>
+                <td>-2.76 to +0.11</td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek V4.1 Flash</th>
+                <td>0</td>
+                <td>11</td>
+                <td>-1.66 to -0.34</td>
+              </tr>
+              <tr>
+                <th scope="row">Qwen3.8 Flash</th>
+                <td>2</td>
+                <td>64</td>
+                <td>-7.64 to -3.56</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">
+            I used unadjusted intervals for this follow-up check. I drew 10,000 bootstrap samples,
+            keeping questions from the same company together.
+          </p>
+        </details>
+      </section>
+      <p class="links">
+        <a href="explore.html">View individual scores</a><a href="summary.csv">Summary CSV</a
+        ><a href="https://github.com/james8464/finqa-reliability/blob/main/analyse.py"
+          >Python analysis</a
+        >
+      </p>
+      <h2>Why GLM’s score changed</h2>
+      <p>
+        At the tighter tolerance, running GLM’s calculations fixed 120 answers. When I allowed
+        more rounding, <a href="explore.html">82 of those answers passed either way</a>. That left
+        38 fixes.
+        <a href="explore.html?model=glm-5.3-flash&amp;from=neither&amp;to=fixed#records"
+          >Question 514</a
+        >
+        added one more, bringing the total to 39.
+      </p>
+      <h2>How much one company mattered</h2>
+      <p>
+        For Hy4,
+        <a href="explore.html?model=hy4-flash-free&amp;company=48&amp;from=lost"
+          >ten of the twelve new errors</a
+        >
+        came from one company. When I left its questions out, Hy4’s two primary scores tied. I
+        repeated this for all 100 companies. GLM still gained at least 8.57 percentage points
+        whichever company I left out.
+      </p>
+      <h2>Other checks</h2>
+      <p>
+        On 12 development questions, GLM went from 8 correct answers to 12. The other three models
+        stayed at 10 each. I also checked three examples on revenue growth, total debt and a cash
+        ratio. All four models got all three right both ways. I’d need a larger sample to tell
+        whether that pattern holds. <a href="additional.csv">All 60 pairs (CSV)</a>.
       </p>
       <p>
-        <b>qwen3.8-flash</b> · 5 corrected, 63 newly wrong. Interval from -8.28 to -2.63
-        points.
+        I’d choose the rounding rule before looking at the scores. These results measure agreement
+        with FinQA answers. They say nothing about trading performance, and getting the division
+        right still leaves the question of where the numbers came from. The Apple example in
+        <a href="https://james8464.github.io/filing-check/">Filing Check</a> uses the right amount
+        from the wrong year.
       </p>
-    </details>
-  </section>
-  <section class="relaxed">
-    <p>
-      <b>GLM’s gain shrinks to 21 answers.</b> The relaxed rule accepts 83 additional stated
-      answers but only two additional executed results. The interval now includes zero.
-    </p>
-    <small>Change in accuracy, percentage points · left of centre means lower accuracy</small>
-    <article>
-      <div><b>GLM-5.3 Flash</b><small>838 stated → 859 executed</small></div>
-      <i aria-hidden="true"
-        ><span style="left: 50%; width: 9.15%; background: #006862"></span></i
-      ><strong style="color: #006862">+1.83</strong>
-    </article>
-    <article>
-      <div><b>DeepSeek V4.1 Flash</b><small>859 stated → 848 executed</small></div>
-      <i aria-hidden="true"
-        ><span style="left: 45.2%; width: 4.8%; background: #ae4a2d"></span></i
-      ><strong style="color: #ae4a2d">-0.96</strong>
-    </article>
-    <article>
-      <div><b>Hy4 Flash Free</b><small>869 stated → 858 executed</small></div>
-      <i aria-hidden="true"
-        ><span style="left: 45.2%; width: 4.8%; background: #ae4a2d"></span></i
-      ><strong style="color: #ae4a2d">-0.96</strong>
-    </article>
-    <article>
-      <div><b>Qwen3.8 Flash</b><small>874 stated → 812 executed</small></div>
-      <i aria-hidden="true"
-        ><span style="left: 22.95%; width: 27.05%; background: #ae4a2d"></span></i
-      ><strong style="color: #ae4a2d">-5.41</strong>
-    </article>
-    <small
-      >Counts show correct answers out of 1,147. Bars share a scale from −10 to +10 points. The
-      analysis uses 95% intervals without adjustment.</small
-    >
-    <details>
-      <summary>Inspect paired outcomes and intervals</summary>
-      <p>
-        <b>deepseek-v4.1-flash</b> · 0 corrected, 11 newly wrong. Interval from -1.66 to -0.34
-        points.
-      </p>
-      <p>
-        <b>glm-5.3-flash</b> · 39 corrected, 18 newly wrong. Interval from -0.73 to +3.77
-        points.
-      </p>
-      <p>
-        <b>hy4-flash-free</b> · 1 corrected, 12 newly wrong. Interval from -2.76 to +0.11
-        points.
-      </p>
-      <p>
-        <b>qwen3.8-flash</b> · 2 corrected, 64 newly wrong. Interval from -7.64 to -3.56
-        points.
-      </p>
-    </details>
-  </section>
-  <h2>Where did the fixes go?</h2>
-  <p>
-    I went back to the 120 questions where running GLM’s calculation fixed the answer. With
-    the looser tolerance, <a href="explore.html">both outputs passed on 82 of them</a>.
-    The other 38 stayed fixed. One more question went from both failing to a fix, giving 39.
-  </p>
-  <p>
-    The results also depend on which companies are in the sample. For Hy4,
-    <a href="explore.html?model=hy4-flash-free&amp;company=48&amp;from=lost">one company accounts
-    for ten of the twelve new errors</a>. Leave it out and Hy4’s primary scores tie. GLM still
-    gains roughly 8.6 points or more whichever single company I leave out.
-  </p>
-  <h2>One example from a filing</h2>
-  <p>
-    For a ratio of preferred stock to equity obligations, GLM supplied 3329 ÷ 1246 and reported
-    2.67031. Running the calculation gives 2.67175, which matches the reference. This checks
-    arithmetic. You still need to check the source figures. In
-    <a href="https://james8464.github.io/filing-check/">Filing Check</a>, try the Apple example
-    to see what happens when a figure comes from the wrong year.
-  </p>
-  <h2>How much does rounding matter?</h2>
-  <p>
-    Set an acceptable error for the financial decision first. Then test the model under that
-    rule and trace disagreements back to the filing. These results measure agreement with FinQA
-    answers. They do not measure trading performance.
-  </p>
-  <h2>What happened on other questions?</h2>
-  <p>
-    On 12 development questions, running GLM’s calculation raised its score from 8 to 12. Each
-    other model stayed at 10. On three constructed arithmetic checks, every model scored 3 both
-    ways. I would need a larger sample to tell whether the pattern holds elsewhere.
-    <a href="additional.csv">Inspect all 60 pairs</a>.
-  </p>
-  <p>
-    <a href="FinQA-Research-Note.pdf">Read the research note</a> ·
-    <a href="https://github.com/james8464/finqa-reliability">Reproduce the results</a> ·
-    <a href="https://github.com/james8464">James Durup</a>
-  </p>
-  <footer>
-    Source ·
-    <a href="https://aclanthology.org/2021.emnlp-main.300/">Chen et al., FinQA (2021)</a> ·
-    Full test set, first pass only. Each comparison uses the same response for both outputs.
-    Invalid calculations count as failures. Intervals use 10,000 bootstrap samples grouped by
-    company. Codex assisted with design, implementation, analysis and writing.
-  </footer>
+    </main>
+    <footer>
+      <div class="links">
+        <a href="https://aclanthology.org/2021.emnlp-main.300/">Chen et al., FinQA (2021)</a>
+        <a href="https://github.com/james8464/finqa-reliability">Reproduce the results</a>
+        <a href="FinQA-Research-Note.pdf">Research note</a>
+        <a href="https://github.com/james8464">James Durup</a>
+      </div>
+      <p>Codex assisted with design, implementation, analysis and writing.</p>
+    </footer>
+  </body>
 </html>
