@@ -1,8 +1,12 @@
 # FinQA Reliability Lab
 
-On a question about equity obligations, a model wrote `3329 / 1246` and answered **2.67031**. The division gives **2.67175**. Running the calculation fixed that answer.
+If a model gives you a number and shows its working, which should you trust when they disagree?
 
-I tried the same check on 1,147 financial questions per model. GLM got 102 more answers right. Qwen got 58 fewer. The difference depended on how much rounding the scoring rule allowed.
+On one question about equity obligations, the model wrote `3329 / 1246` and gave **2.67031** as its answer. The division gives **2.67175**. Running the calculation fixed that answer.
+
+I tried both ways of scoring the same 1,147 financial questions across four models. GLM gained 102 correct answers overall. Qwen lost 58.
+
+Rounding explains a lot of GLM’s gain. When I allowed a wider margin, its lead over its own written answers fell from 8.89 percentage points to 1.83.
 
 [Explore the results](https://james8464.github.io/finqa-reliability/) · [Filter the questions](https://james8464.github.io/finqa-reliability/explore.html) · [One-page research note](FinQA-Research-Note.pdf) · [Python analysis](analyse.py) · [Paired outcomes](outcomes.csv)
 
