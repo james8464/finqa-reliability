@@ -81,6 +81,6 @@ The first command reproduces [the company comparison at both tolerances](sensiti
 
 ## Credits
 
-James Durup · Independent student project, November 2026. Codex assisted with study design, implementation, analysis, verification and writing.
+James Durup - Independent student project, November 2026. 
 
 [Chen et al., FinQA (EMNLP 2021)](https://aclanthology.org/2021.emnlp-main.300/) · Example AAL/2013/page_172.pdf-2 · [Dataset licence](FINQA-LICENSE.txt) · [Project licence](LICENSE)
