@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compare two models | FinQA</title>
+    <link rel="stylesheet" href="explore.css" />
+    <style>
+      #options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+        background: var(--quiet);
+        padding: 16px;
+      }
+      #options select {
+        display: block;
+        width: 100%;
+        padding: 7px;
+        margin-top: 5px;
+      }
+      #options label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #bar {
+        display: flex;
+        height: 20px;
+        overflow: hidden;
+        border-radius: 4px;
+        margin: 18px 0 10px;
+      }
+      #groups {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      #groups button {
+        text-align: left;
+        padding: 10px;
+        border-top: 4px solid var(--tone);
+        overflow-wrap: anywhere;
+      }
+      #groups button[aria-pressed="true"] {
+        background: var(--same);
+        outline: 1px solid var(--link);
+      }
+      #groups strong {
+        display: block;
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+      }
+      #records {
+        margin-bottom: 14px;
+      }
+      #records td,
+      #records th {
+        text-align: left;
+      }
+      .pager {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 640px) {
+        #groups,
+        #options {
+          grid-template-columns: 1fr 1fr;
+        }
+        #options label {
+          min-width: 0;
+        }
+        nav {
+          gap: 10px;
+        }
+      }
+    </style>
+    <script defer src="panel-data.js"></script>
+    <script defer src="compare.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="FinQA">
+        <strong>FinQA</strong> <a href="index.html">Notes</a
+        ><a href="explore.html">Question scores</a>
+        <a href="compare.html" aria-current="page">Compare models</a>
+        <a href="https://github.com/james8464/finqa-reliability">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Which questions did each model get right?</h1>
+      <p>
+        Each question appears once. A pass means the result was within the chosen distance of the
+        reference answer. Two models can both fail with completely different numbers.
+      </p>
+      <noscript
+        >Enable JavaScript to filter the scores or
+        <a href="overlap.csv">download the comparisons</a>.</noscript
+      >
+      <div id="options">
+        <label>First model<select id="a"></select></label>
+        <label>Second model<select id="b"></select></label>
+        <label
+          >Compare<select id="score">
+            <option value="stated">Written answers</option>
+            <option value="executed">Calculations</option>
+          </select></label
+        >
+        <label
+          >Absolute tolerance<select id="rule">
+            <option value="primary">0.00005</option>
+            <option value="relaxed">0.0005</option>
+          </select></label
+        >
+      </div>
+      <h2 id="headline" aria-live="polite"></h2>
+      <p id="balance"></p>
+      <div id="bar" aria-hidden="true"></div>
+      <div id="groups" aria-label="Filter by result"></div>
+      <p class="note" id="companies"></p>
+      <h2>Inspect the scores</h2>
+      <div class="links">
+        <label
+          >Show
+          <select id="group"></select
+        ></label>
+        <label
+          >Company
+          <select id="company">
+            <option value="all">All companies</option>
+          </select></label
+        >
+        <button id="download">Download selection</button><a href="compare.html">Reset</a>
+      </div>
+      <p class="note">
+        The totals above cover the full sample. The company filter applies to this table and its
+        CSV. IDs are anonymous.
+      </p>
+      <table id="records">
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Company</th>
+            <th id="left"></th>
+            <th id="right"></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="pager">
+        <button id="prev">Previous</button><span id="range" aria-live="polite"></span
+        ><button id="next">Next</button>
+      </div>
+    </main>
+    <footer>
+      <a href="overlap.csv">All 24 comparisons</a> · <a href="outcomes.csv">Individual scores</a> ·
+      <a href="overlap.py">Reproduce in Python</a>
+    </footer>
+  </body>
+</html>
